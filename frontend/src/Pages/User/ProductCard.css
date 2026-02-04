@@ -1,0 +1,103 @@
+/* Product Card Animations */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Product Card Base */
+.product-card {
+  animation: slideInUp 0.3s ease-out;
+}
+
+.product-card.added-to-cart {
+  animation: pulse 0.4s ease-in-out;
+  box-shadow: 0 0 0 2px rgba(255, 159, 0, 0.5) !important;
+}
+
+.product-image-container {
+  transition: background-color 0.3s ease;
+}
+
+.product-image {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-card:hover .product-image-container {
+  background-color: #f0f2f7;
+}
+
+.product-name {
+  transition: color 0.2s ease;
+}
+
+.product-card:hover .product-name {
+  color: #2874f0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .product-card {
+    border-radius: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-card {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  .product-card:hover {
+    transform: translateY(-2px) !important;
+  }
+}
+
+/* Accessibility */
+.product-card:focus-within {
+  outline: 2px solid #2874f0;
+  outline-offset: 2px;
+}
+
+/* Dark Mode Support (if needed in future) */
+@media (prefers-color-scheme: dark) {
+  .product-card {
+    background-color: #2a2a2a;
+    border-color: #444;
+  }
+
+  .product-name {
+    color: #f5f5f5;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .product-image {
+    animation: none;
+    transition: none;
+  }
+}
